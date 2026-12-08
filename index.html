@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Høsten Studio</title>
+<meta name="claude:search" content="Sito portfolio di Høsten Studio, studio di new media art che lavora con TouchDesigner. Una pagina con logo a sfumatura arancione su fondo nero, campo di particelle generative arancioni interattivo, elenco dei lavori, presentazione e contatti. Stile minimal, scuro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400&family=Newsreader:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --fg:#f4f1ec; --muted:#9a9187; --line:#2a2622;
+  --p1:240,160,100; --p2:255,223,110;
+  --sans:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:1.1875rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--p1));outline-offset:4px}
+
+.hero{position:relative;height:100svh;min-height:540px;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-text{position:absolute;left:clamp(1.25rem,5vw,4.5rem);right:clamp(1.25rem,5vw,4.5rem);bottom:clamp(2rem,7vh,4.5rem);pointer-events:none}
+body{font-variant-numeric:lining-nums}
+h1{margin:0;display:inline-block;font-family:var(--sans);font-size:clamp(2.8rem,11.5vw,9.5rem);line-height:1.02;letter-spacing:0}
+h1 span{display:block;width:max-content;white-space:nowrap}
+.h1a{font-weight:100;background:linear-gradient(90deg,#f2a06a,#ffdf70);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1b{font-weight:400;color:#fff}
+.tag{margin:1.4rem 0 0;max-width:30ch;color:var(--muted);font-style:italic;font-weight:300}
+
+main{padding:0 clamp(1.25rem,5vw,4.5rem)}
+section{padding:clamp(4rem,10vw,8rem) 0;border-top:1px solid var(--line)}
+h2{margin:0 0 2.5rem;font-family:var(--sans);font-weight:300;font-size:1.05rem;letter-spacing:.02em;color:var(--muted)}
+
+.works{list-style:none;margin:0;padding:0}
+.works li{border-bottom:1px solid var(--line)}
+.works a{display:grid;grid-template-columns:1fr auto;gap:.25rem 2rem;align-items:baseline;padding:1.5rem 0;text-decoration:none;transition:padding .35s ease}
+.works a:hover,.works a:focus-visible{padding-left:1.25rem}
+.works .t{font-family:var(--sans);font-weight:200;font-size:clamp(1.7rem,4.5vw,3.2rem);letter-spacing:-.02em;line-height:1.1}
+.works .y{font-family:var(--sans);font-weight:300;font-size:.95rem;color:var(--muted)}
+.works .m{grid-column:1/-1;color:var(--muted);font-size:1rem;font-style:italic}
+.works a:hover .t{background:linear-gradient(90deg,rgb(var(--p1)),rgb(var(--p2)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.about p{max-width:34em;margin:0 0 1.2em;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.55;font-weight:300}
+.about p.sig{font-family:var(--sans);font-weight:200;font-size:clamp(1.4rem,3.4vw,2.2rem);letter-spacing:.02em;margin-top:2.5rem;background:linear-gradient(90deg,#f2a06a,#ffdf70);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.contact a{font-family:var(--sans);font-weight:200;font-size:clamp(1.6rem,5vw,3.4rem);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .3s}
+.contact a:hover{border-color:rgb(var(--p2))}
+.social{display:flex;gap:1.75rem;margin:2.2rem 0 0;font-family:var(--sans);font-weight:300;font-size:1rem;color:var(--muted)}
+footer{padding:2rem clamp(1.25rem,5vw,4.5rem) 3rem;color:var(--muted);font-family:var(--sans);font-weight:300;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.works a{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1 aria-label="Høsten Studio"><span class="h1a" aria-hidden="true">HØSTEN</span><span class="h1b" aria-hidden="true">STUDIO</span></h1>
+    <p class="tag">Where art meets technology.</p>
+  </div>
+</header>
+
+<main>
+  <section id="lavori">
+    <h2>Work</h2>
+    <ul class="works">
+      <li><a href="#lavori"><span class="t">Project title one</span><span class="y">2026</span><span class="m">Interactive installation, TouchDesigner</span></a></li>
+      <li><a href="#lavori"><span class="t">Project title two</span><span class="y">2026</span><span class="m">Audio-reactive visuals, live performance</span></a></li>
+      <li><a href="#lavori"><span class="t">Project title three</span><span class="y">2025</span><span class="m">Generative particles, looped video</span></a></li>
+      <li><a href="#lavori"><span class="t">Project title four</span><span class="y">2025</span><span class="m">Digital sculpture, print</span></a></li>
+    </ul>
+  </section>
+
+  <section id="studio" class="about">
+    <h2>Studio</h2>
+    <p>We create immersive experiences, audiovisual environments and interactive installations, exploring the intersection of sound, light, technology and artistic expression.</p>
+    <p>Driven by experimentation, we transform ideas into sensory experiences, shaping new ways of perceiving and interacting with the world.</p>
+    <p class="sig">Art. Technology. Experience.</p>
+  </section>
+
+  <section id="contatti" class="contact">
+    <h2>Contact</h2>
+    <a href="mailto:ciao@hostenstudio.com">ciao@hostenstudio.com</a>
+    <div class="social"><a href="#contatti">Instagram</a><a href="#contatti">Vimeo</a></div>
+  </section>
+</main>
+<footer>© 2026 Høsten Studio</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('field'),x=c.getContext('2d');
+  var W,H,dpr,P=[],N,mx=-9999,my=-9999,bg,c1,c2;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function colors(){
+    var s=getComputedStyle(document.documentElement);
+    bg=s.getPropertyValue('--bg').trim();
+    c1=s.getPropertyValue('--p1').trim();
+    c2=s.getPropertyValue('--p2').trim();
+  }
+  function init(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=c.clientWidth;H=c.clientHeight;
+    c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    colors();x.fillStyle=bg;x.globalAlpha=1;x.fillRect(0,0,W,H);
+    N=Math.min(1600,Math.floor(W*H/900));P=[];
+    for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,m:Math.random()<.18,a:Math.random()*.5+.25});
+  }
+  function ang(px,py,t){
+    return Math.sin(px*.0032+t*.00012)*2.2+Math.cos(py*.0041-t*.00009)*2.2+Math.sin((px+py)*.0016+t*.00006)*1.6;
+  }
+  function step(t){
+    x.globalAlpha=.07;x.fillStyle=bg;x.fillRect(0,0,W,H);
+    x.globalAlpha=1;
+    x.lineWidth=1;
+    for(var i=0;i<N;i++){
+      var p=P[i],a=ang(p.x,p.y,t),vx=Math.cos(a)*.9,vy=Math.sin(a)*.9;
+      var dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;
+      if(d<26000){var f=(1-d/26000)*3.2,l=Math.sqrt(d)||1;vx+=dx/l*f;vy+=dy/l*f;}
+      var ox=p.x,oy=p.y;p.x+=vx;p.y+=vy;
+      x.strokeStyle='rgba('+(p.m?c2:c1)+','+p.a+')';
+      x.beginPath();x.moveTo(ox,oy);x.lineTo(p.x,p.y);x.stroke();
+      if(p.x<0||p.x>W||p.y<0||p.y>H){p.x=Math.random()*W;p.y=Math.random()*H;}
+    }
+    if(!reduce)requestAnimationFrame(step);
+  }
+  c.parentNode.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+  c.parentNode.addEventListener('pointerleave',function(){mx=my=-9999;});
+  window.addEventListener('resize',function(){init();if(reduce)for(var k=0;k<160;k++)step(k*40);});
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){init();});
+  init();
+  if(reduce){for(var k=0;k<160;k++)step(k*40);}else{requestAnimationFrame(step);}
+})();
+(function(){
+  var a=document.querySelector('.h1a'),b=document.querySelector('.h1b'),cv=document.createElement('canvas').getContext('2d');
+  function ink(el,w,txt){
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    cv.font=w+' '+fs+'px Raleway';
+    var m=cv.measureText(txt);
+    return {l:m.actualBoundingBoxLeft,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight};
+  }
+  function fit(){
+    var ma=ink(a,100,'H\u00d8STEN'),mb=ink(b,400,'STUDIO'),T=Math.max(ma.w,mb.w);
+    [[a,ma],[b,mb]].forEach(function(p){
+      p[0].style.letterSpacing=((T-p[1].w)/5)+'px';
+      p[0].style.marginLeft=p[1].l+'px';
+    });
+  }
+  if(document.fonts&&document.fonts.load){
+    Promise.all([document.fonts.load('100 40px Raleway'),document.fonts.load('400 40px Raleway')]).then(fit,fit);
+  }
+  window.addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
